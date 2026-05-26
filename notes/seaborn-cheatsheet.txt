@@ -1,0 +1,305 @@
+
+# 🔵 SEABORN COMPLETE NOTES (ALL TOPICS)
+
+---
+
+# 📌 1. Basics
+
+```python
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+df = sns.load_dataset("tips")
+print(df.head())
+```
+
+👉 Output → table with columns like total_bill, tip, sex, etc.
+
+---
+
+# 🎨 2. Styling & Themes
+
+```python
+sns.set_style("whitegrid")
+sns.set_context("talk")
+sns.set_palette("Set2")
+```
+
+👉 Changes graph appearance (background, size, colors)
+
+---
+
+# 📊 3. Distribution Plots
+
+## 🔹 histplot
+
+```python
+sns.histplot(df["total_bill"])
+plt.show()
+```
+
+👉 Output → bar graph (frequency)
+
+---
+
+## 🔹 kdeplot
+
+```python
+sns.kdeplot(df["total_bill"])
+plt.show()
+```
+
+👉 Output → smooth curve (density)
+
+---
+
+## 🔹 displot (figure-level)
+
+```python
+sns.displot(df["total_bill"], kde=True)
+```
+
+👉 Output → histogram + curve
+
+---
+
+## 🔹 rugplot
+
+```python
+sns.rugplot(df["total_bill"])
+plt.show()
+```
+
+👉 Output → small ticks on axis
+
+---
+
+# 📈 4. Categorical Plots
+
+## 🔹 countplot
+
+```python
+sns.countplot(x="sex", data=df)
+plt.show()
+```
+
+👉 Output → count of male/female
+
+---
+
+## 🔹 barplot
+
+```python
+sns.barplot(x="day", y="total_bill", data=df)
+plt.show()
+```
+
+👉 Output → average values
+
+---
+
+## 🔹 boxplot
+
+```python
+sns.boxplot(x="day", y="total_bill", data=df)
+plt.show()
+```
+
+👉 Output → median, quartiles, outliers
+
+---
+
+## 🔹 violinplot
+
+```python
+sns.violinplot(x="day", y="total_bill", data=df)
+plt.show()
+```
+
+👉 Output → distribution + density
+
+---
+
+## 🔹 stripplot
+
+```python
+sns.stripplot(x="day", y="total_bill", data=df)
+plt.show()
+```
+
+👉 Output → scatter points
+
+---
+
+## 🔹 swarmplot
+
+```python
+sns.swarmplot(x="day", y="total_bill", data=df)
+plt.show()
+```
+
+👉 Output → non-overlapping points
+
+---
+
+# 📉 5. Relational Plots
+
+## 🔹 scatterplot
+
+```python
+sns.scatterplot(x="total_bill", y="tip", data=df)
+plt.show()
+```
+
+👉 Output → points showing relation
+
+---
+
+## 🔹 lineplot
+
+```python
+sns.lineplot(x="day", y="total_bill", data=df)
+plt.show()
+```
+
+👉 Output → line graph
+
+---
+
+## 🔹 relplot
+
+```python
+sns.relplot(x="total_bill", y="tip", data=df, kind="scatter")
+```
+
+---
+
+# 🔥 6. Regression Plots
+
+## 🔹 regplot
+
+```python
+sns.regplot(x="total_bill", y="tip", data=df)
+plt.show()
+```
+
+👉 Output → scatter + regression line
+
+---
+
+## 🔹 lmplot
+
+```python
+sns.lmplot(x="total_bill", y="tip", data=df)
+```
+
+---
+
+# 🔗 7. Matrix Plots
+
+## 🔹 heatmap
+
+```python
+corr = df.corr(numeric_only=True)
+sns.heatmap(corr, annot=True)
+plt.show()
+```
+
+👉 Output → correlation matrix
+
+---
+
+## 🔹 clustermap
+
+```python
+sns.clustermap(corr)
+```
+
+---
+
+# 📚 8. Multi-Plot Grids
+
+## 🔹 pairplot
+
+```python
+sns.pairplot(df)
+```
+
+👉 Output → all variable relationships
+
+---
+
+## 🔹 jointplot
+
+```python
+sns.jointplot(x="total_bill", y="tip", data=df)
+```
+
+---
+
+## 🔹 FacetGrid
+
+```python
+g = sns.FacetGrid(df, col="time")
+g.map(sns.histplot, "total_bill")
+```
+
+---
+
+# 🎯 9. Advanced Features
+
+## 🔹 hue
+
+```python
+sns.scatterplot(x="total_bill", y="tip", hue="sex", data=df)
+```
+
+## 🔹 size
+
+```python
+sns.scatterplot(x="total_bill", y="tip", size="size", data=df)
+```
+
+## 🔹 style
+
+```python
+sns.scatterplot(x="total_bill", y="tip", style="sex", data=df)
+```
+
+---
+
+# ⚙️ 10. Pandas Integration
+
+```python
+sns.barplot(x="day", y="total_bill", data=df)
+```
+
+👉 Directly uses DataFrame columns
+
+---
+
+# 📌 11. Figure vs Axes
+
+* **Figure-level** → displot, relplot, catplot
+* **Axes-level** → histplot, scatterplot
+
+---
+
+# 🎨 12. Customization
+
+```python
+plt.title("My Plot")
+plt.xlabel("X-axis")
+plt.ylabel("Y-axis")
+plt.legend()
+```
+
+---
+
+# 🧠 13. Statistical Concepts
+
+* Distribution → histplot
+* Correlation → heatmap
+* Regression → regplot
+* Density → kdeplot
+

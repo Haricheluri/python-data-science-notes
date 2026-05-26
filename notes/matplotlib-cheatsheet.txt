@@ -1,0 +1,315 @@
+
+# 📊 COMPLETE MATPLOTLIB NOTES
+
+---
+
+# 1️⃣ Introduction to Matplotlib
+
+## 🔹 Definition
+
+Matplotlib is a Python library used for **data visualization (graphs, charts)**.
+
+## 🔹 Install
+
+```bash
+pip install matplotlib
+```
+
+## 🔹 Import
+
+```python
+import matplotlib.pyplot as plt
+```
+
+---
+
+# 2️⃣ Pyplot Basics
+
+## 🔹 Simple Line Plot
+
+```python
+import matplotlib.pyplot as plt
+
+x = [1,2,3,4]
+y = [10,20,25,30]
+
+plt.plot(x, y)
+plt.show()
+```
+
+## 🔹 Output
+
+👉 Line graph connecting points
+
+---
+
+# 3️⃣ Figure and Axes
+
+## 🔹 Concept
+
+* **Figure** → Full graph window
+* **Axes** → Actual plot area
+
+## 🔹 Example
+
+```python
+fig, ax = plt.subplots()
+
+ax.plot([1,2,3], [4,5,6])
+
+plt.show()
+```
+
+---
+
+# 4️⃣ Line Plot
+
+## 🔹 Syntax
+
+```python
+plt.plot(x, y)
+```
+
+## 🔹 Example
+
+```python
+x = [1,2,3]
+y = [2,4,6]
+
+plt.plot(x, y)
+plt.title("Line Plot")
+plt.show()
+```
+
+---
+
+# 5️⃣ Bar Chart
+
+## 🔹 Syntax
+
+```python
+plt.bar(x, y)
+```
+
+## 🔹 Example
+
+```python
+subjects = ["Math", "Sci", "Eng"]
+marks = [90, 80, 85]
+
+plt.bar(subjects, marks)
+plt.show()
+```
+
+---
+
+# 6️⃣ Histogram
+
+## 🔹 Used for frequency distribution
+
+```python
+data = [1,2,2,3,3,3,4,4,5]
+
+plt.hist(data)
+plt.show()
+```
+
+👉 Shows how many times values occur
+
+---
+
+# 7️⃣ Scatter Plot
+
+## 🔹 Syntax
+
+```python
+plt.scatter(x, y)
+```
+
+## 🔹 Example
+
+```python
+x = [1,2,3,4]
+y = [10,15,13,17]
+
+plt.scatter(x, y)
+plt.show()
+```
+
+👉 Shows relationship between variables
+
+---
+
+# 8️⃣ Pie Chart
+
+## 🔹 Syntax
+
+```python
+plt.pie(values, labels=labels)
+```
+
+## 🔹 Example
+
+```python
+labels = ["A", "B", "C"]
+values = [40, 30, 30]
+
+plt.pie(values, labels=labels)
+plt.show()
+```
+
+---
+
+# 9️⃣ Subplots
+
+## 🔹 Multiple plots in one figure
+
+```python
+plt.subplot(1,2,1)
+plt.plot([1,2,3], [4,5,6])
+
+plt.subplot(1,2,2)
+plt.bar([1,2,3], [3,2,5])
+
+plt.show()
+```
+
+---
+
+# 🔟 Titles, Labels, Legends
+
+```python
+x = [1,2,3]
+y = [2,4,6]
+
+plt.plot(x, y, label="Line")
+
+plt.title("Graph Title")
+plt.xlabel("X Axis")
+plt.ylabel("Y Axis")
+plt.legend()
+
+plt.show()
+```
+
+---
+
+# 1️⃣1️⃣ Colors, Styles, Markers
+
+```python
+plt.plot([1,2,3], [4,5,6], color='red', linestyle='--', marker='o')
+plt.show()
+```
+
+### Common:
+
+* color = 'red', 'blue'
+* linestyle = '-', '--'
+* marker = 'o', '*', 'x'
+
+---
+
+# 1️⃣2️⃣ Grid and Axis Control
+
+```python
+plt.plot([1,2,3], [4,5,6])
+
+plt.grid(True)
+plt.xlim(0,5)
+plt.ylim(0,10)
+plt.xticks([1,2,3])
+plt.yticks([4,5,6])
+plt.show()
+```
+
+---
+
+# 1️⃣3️⃣ Annotations and Text
+
+```python
+plt.plot([1,2,3], [4,5,6])
+
+plt.text(2,5,"Point")
+plt.annotate("Peak", (3,6))
+
+plt.show()
+```
+
+---
+
+# 1️⃣4️⃣ Saving Figures
+
+```python
+plt.plot([1,2,3], [4,5,6])
+
+plt.savefig("graph.png")
+plt.show()
+```
+
+👉 Saves image in folder
+
+---
+
+# 1️⃣5️⃣ 3D Plotting
+
+```python
+from mpl_toolkits.mplot3d import Axes3D
+
+fig = plt.figure()
+ax = fig.add_subplot(111, projection='3d')
+
+x = [1,2,3]
+y = [4,5,6]
+z = [7,8,9]
+
+ax.plot(x, y, z)
+
+plt.show()
+```
+
+---
+
+# 1️⃣6️⃣ Seaborn vs Matplotlib
+
+| Feature | Matplotlib   | Seaborn            |
+| ------- | ------------ | ------------------ |
+| Level   | Low-level    | High-level         |
+| Style   | Basic        | Attractive         |
+| Use     | Full control | Easy visualization |
+
+---
+
+# 1️⃣7️⃣ Interactive / Real-time Plot
+
+```python
+import matplotlib.pyplot as plt
+import time
+
+for i in range(5):
+    plt.plot([1,2,3], [i,i+1,i+2])
+    plt.pause(1)
+```
+
+---
+
+# 1️⃣8️⃣ Advanced Customization
+
+```python
+plt.style.use('ggplot')
+
+plt.plot([1,2,3], [4,5,6])
+plt.show()
+```
+
+👉 Different styles:
+
+* 'ggplot'
+* 'seaborn'
+* 'dark_background'
+
+---
+
+
+
+
+

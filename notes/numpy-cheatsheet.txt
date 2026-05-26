@@ -1,0 +1,735 @@
+Topic-1
+
+Array creation and manipulation in numpy.
+    1.why to create numpy array rather than using normal list?
+        Ans.👉 NumPy arrays are faster than Python lists because they use optimized C code and vectorization.
+            👉 They consume less memory since they store homogeneous data types.
+            👉 NumPy allows direct mathematical operations without using loops.
+            👉 It supports multi-dimensional arrays (1D, 2D, 3D) for complex data handling.
+            👉 It is widely used in Machine Learning, Data Science, and scientific computing.
+
+
+creation methods:
+   1. np.eye(N, M=None, k=0, dtype=float, order='C')-->ouput->NxM identity matrix
+   parameters:
+            #It as mainly takes 1 madatory parameter N which is usually 1st parameter takes no of rows
+            #These below ones  are optional paramaters
+            #N is second parameter which is no takes no of columns
+            #K is 3rd parameter which takes (0,-ve,+ve) by default it is 0 that means the 1's lie at main diagonal .
+            # if negative value below the diagonal 
+            # else above the diagonal
+            #order controls how elements are stored in memory: row-major ('C') or column-major ('F'), affecting performance but not the output.
+
+   2. np.zeros(shape, dtype=float, order='C')     
+   paramaters:
+            # it takes one parameter which tells the size of the array where it consists all zeroes
+
+   3. np.ones(shape,dtype=float,order='C')
+   paramaters:
+            # it takes one parameter which tells the size of the array where it consists all ones
+
+   4. np.arange(start, stop, step, dtype=None)
+   paramaters:
+            #1st param is madatory it is consider as start or stop . if we dont give second param  it is stop else start
+            # 2nd param is optional usually it is stop
+            # 3rd is also optional it is step 
+
+   5. np.linspace(start, stop, num=50, endpoint=True, retstep=False, dtype=None)
+   paramaters:
+            #linspace takes usually 2 params 1st param is start, 2nd is stop, 
+            # 3rd is count i.e how many parts it will divided in the given range(optional)
+                 if we dont specify 3rd param it divides into 50 parts by default
+            #endpoint (Optional)
+                👉 Include stop or not
+                True → include stop (default)
+                False → exclude stop
+            #retstep--->Returns step size also
+                    ex:
+                        arr, step = np.linspace(1, 5, 5, retstep=True)
+
+
+
+
+Topic-2:
+Array Attributes and information
+
+-->1.data.shape
+-->2.data.dtype
+-->3.data.size
+-->4.data.ndim
+-->5.data.nbytes
+
+
+
+Topic-3
+Indexing----> it is simple refer chat gpt if you get confused 
+            Tips: check the assignment Questions once
+
+
+
+Topic-4
+MATHEMATICAL OPERATIONS
+These functions can be applied to any dimenision 1d 2d 3d etc..
+that is advantage in numpy no loops..reduces tc 
+
+1. Basic Arithmetic Operations
+        a = np.array([1,2,3])
+        b = np.array([4,5,6])
+        a + b
+        a - b
+        a * b
+        a / b
+
+        Using functions
+        np.add(a, b)
+        np.subtract(a, b)
+        np.multiply(a, b)
+        np.divide(a, b)
+
+2. Power & Modulus
+    np.power(a, 2)
+    np.mod(a, 2)
+    np.square(a)
+    np.sqrt(a)
+
+3. Aggregate Functions
+    arr = np.array([1,2,3,4])
+    np.sum(arr)
+    np.mean(arr)
+    np.min(arr)
+    np.max(arr)
+    np.std(arr)
+    np.var(arr)
+
+4. Axis Operations (2D)
+    a2 = np.array([[1,2,3],
+    [4,5,6]])
+    np.sum(a2, axis=0)   # column-wise
+    np.sum(a2, axis=1)   # row-wise
+
+5. Trigonometric Functions
+
+    np.sin(arr)
+    np.cos(arr)
+    np.tan(arr)
+
+6. Log & Exponential
+    np.log(arr)
+    np.log10(arr)
+    np.exp(arr)
+
+7. Rounding Functions
+    a3 = np.array([1.2, 2.7, 3.5])
+
+    np.round(a3)
+    np.floor(a3)
+    np.ceil(a3)
+
+8.Advanced Operations
+    1. CUMSUM → cumulative sum
+    syntax: np.cumsum(array)
+
+    a = np.array([10,20,30,40])
+    print(np.cumsum(a))
+
+    output: [10 30 60 100]
+    meaning: running total (10 → 10+20 → +30 → +40)
+    ----------------------------------
+    2. CUMPROD → cumulative product
+    syntax: np.cumprod(array)
+
+    b = np.array([1,2,3,4])
+    print(np.cumprod(b))
+
+    output: [1 2 6 24]
+    meaning: running multiplication
+    ----------------------------------
+    3. DIFF → difference between consecutive elements
+    syntax: np.diff(array)
+
+    c = np.array([10,20,35,50])
+    print(np.diff(c))
+
+    output: [10 15 15]
+    meaning: (20-10), (35-20), (50-35)
+    ----------------------------------
+    4. GRADIENT → rate of change (approx slope)
+    syntax: np.gradient(array)
+
+    d = np.array([10,20,30,40])
+    print(np.gradient(d))
+
+    output: [10. 10. 10. 10.]
+    meaning: change between neighbouring values
+    ----------------------------------
+    5. HISTOGRAM → frequency distribution
+    syntax: np.histogram(array, bins)
+
+    e = np.array([10,20,20,30,30,30,40])
+    hist, bins = np.histogram(e, bins=3)
+    print(hist) # counts
+    print(bins) # ranges
+
+9.Linear Algebra
+
+    # 1. DOT PRODUCT
+
+        # syntax: np.dot(a, b)
+
+        a = np.array([1,2,3])
+        b = np.array([4,5,6])
+        print(np.dot(a, b))
+
+        # output: 32  → (1*4 + 2*5 + 3*6)
+
+    # 2. CROSS PRODUCT
+
+        # syntax: np.cross(a, b)
+
+        x = np.array([1,2,3])
+        y = np.array([4,5,6])
+        print(np.cross(x, y))
+
+        # output: [-3 6 -3]
+
+    # 3. NORM (Magnitude)
+
+        # syntax: np.linalg.norm(a)
+
+        c = np.array([3,4])
+        print(np.linalg.norm(c))
+
+        # output: 5.0 → sqrt(3² + 4²)
+
+    # 4. DETERMINANT
+
+        # syntax: np.linalg.det(matrix)
+
+        m = np.array([[2,3],
+        [1,4]])
+        print(np.linalg.det(m))
+
+        # output: 5.0 → (2*4 - 3*1)
+
+    # 5. INVERSE
+
+        # syntax: np.linalg.inv(matrix)
+
+        print(np.linalg.inv(m))
+
+        # output: inverse of matrix
+
+
+
+
+Topic5-Array manipulation and reshaping
+
+1. RESHAPE → change shape (total elements must match)
+    syntax: array.reshape(rows, cols)
+
+    a = np.array([1,2,3,4,5,6])
+    print(a.reshape(2,3))        # [[1 2 3],[4 5 6]]
+    print(a.reshape(3,2))        # [[1 2],[3 4],[5 6]]
+    print(a.reshape(2,-1))       # auto calculate columns
+    if we dont know rows or columns use -1.. in case you dont want if we mention wrong number gives error.
+    suppose take rehspe(2,3)--->2*3=no of elements on array else give error.
+
+    so use np.resize(array,shape)--->forces to that size if there are any space left keeps zeros
+
+2. FLATTEN → convert to 1D (copy)
+
+    syntax: array.flatten()
+
+    b = np.array([[1,2],[3,4]])
+    print(b.flatten())           # [1 2 3 4]
+
+3. RAVEL → convert to 1D (view, faster)
+
+        syntax: array.ravel()
+
+        print(b.ravel())             # [1 2 3 4]
+
+4. TRANSPOSE → rows ↔ columns
+
+    syntax: array.T or np.transpose(array)
+
+    c = np.array([[1,2,3],[4,5,6]])
+    print(c.T)                   # [[1 4],[2 5],[3 6]]
+
+5. RESIZE → change shape permanently
+
+    syntax: array.resize(shape)
+
+    d = np.array([1,2,3,4])
+    d.resize((2,2))
+    print(d)                     # [[1 2],[3 4]]
+
+6. EXPAND_DIMS → add dimension
+
+    syntax: np.expand_dims(array, axis)
+
+    e = np.array([1,2,3])
+    print(np.expand_dims(e,0))   # [[1 2 3]]
+    print(np.expand_dims(e,1))   # [[1],[2],[3]]
+
+7. SQUEEZE → remove single dimension
+    syntax: np.squeeze(array)
+
+    f = np.array([[[1,2,3]]])
+    print(np.squeeze(f))         # [1 2 3]
+
+8. STACK → combine arrays (new axis)
+
+    syntax: np.stack([a,b], axis)
+
+    g = np.array([1,2,3])
+    h = np.array([4,5,6])
+    print(np.stack([g,h],0))     # [[1 2 3],[4 5 6]]
+    print(np.stack([g,h],1))     # [[1 4],[2 5],[3 6]]
+
+9. VSTACK → vertical combine (row-wise)
+
+    syntax: np.vstack([a,b])
+
+    print(np.vstack([g,h]))      # [[1 2 3],[4 5 6]]
+
+10. HSTACK → horizontal combine (column-wise)
+
+    syntax: np.hstack([a,b])
+
+    print(np.hstack([g,h]))      # [1 2 3 4 5 6]
+
+11. SPLIT → divide array
+
+    syntax: np.split(array, parts)
+
+    i = np.array([1,2,3,4])
+    print(np.split(i,2))         # [array([1,2]), array([3,4])]
+
+12.# NumPy split, hsplit, vsplit 
+    # sample array
+    a = np.array([[1,2,3,4],
+    [5,6,7,8]])
+
+    # 1. SPLIT → general split
+
+        # syntax: np.split(array, parts, axis)
+
+        print(np.split(a,2,axis=1))
+
+        # [array([[1,2],[5,6]]), array([[3,4],[7,8]])]
+
+        print(np.split(a,2,axis=0))
+
+        # [array([[1,2,3,4]]), array([[5,6,7,8]])]
+
+    # 2. HSPLIT → horizontal split (columns)
+
+        # syntax: np.hsplit(array, parts)
+
+        print(np.hsplit(a,2))
+
+        # [array([[1,2],[5,6]]), array([[3,4],[7,8]])]
+
+    # 3. VSPLIT → vertical split (rows)
+
+        # syntax: np.vsplit(array, parts)
+
+        print(np.vsplit(a,2))
+
+        # [array([[1,2,3,4]]), array([[5,6,7,8]])]
+
+    # IMPORTANT:
+
+    # split(axis=1) = hsplit (column split)
+
+    # split(axis=0) = vsplit (row split)
+
+    # array must be divisible equally
+
+
+13. CONCATENATE → join arrays
+
+    syntax: np.concatenate([a,b], axis)
+
+    print(np.concatenate([g,h])) # [1 2 3 4 5 6]
+
+
+
+
+Topic6-Search and sorting
+
+1. SORT → returns sorted copy
+        # syntax: np.sort(a, axis=-1, kind='quicksort')
+
+        a = np.array([3,1,2])
+        print(np.sort(a))                         # [1 2 3]
+
+        b = np.array([[3,1],[2,4]])
+        print(np.sort(b, axis=0))                 # column-wise
+        print(np.sort(b, axis=1))                 # row-wise
+
+# 2. ARRAY.SORT() → in-place sort
+
+    # syntax: a.sort(axis=-1)
+
+    c = np.array([3,1,2])
+    c.sort()
+    print(c)                                  # [1 2 3]
+
+# 3. ARGSORT → returns indices of sorted order
+
+    # syntax: np.argsort(a, axis=-1)
+
+    d = np.array([40,10,30])
+    print(np.argsort(d))                      # [1 2 0]
+
+# 4. ARGMAX / ARGMIN → index of max/min
+
+    # syntax: np.argmax(a, axis=None)
+
+    # np.argmin(a, axis=None)
+
+    e = np.array([10,50,20])
+    print(np.argmax(e))                       # 1
+    print(np.argmin(e))                       # 0
+
+    # 2D axis
+
+    f = np.array([[1,9],[3,4]])
+    print(np.argmax(f, axis=0))               # column-wise
+    print(np.argmax(f, axis=1))               # row-wise
+
+# 5. SEARCHSORTED → insert position
+
+    # syntax: np.searchsorted(a, value, side='left')
+
+    h = np.array([10,20,30,40])
+    print(np.searchsorted(h, 25))             # 2
+
+# 7. NONZERO → indices of non-zero
+
+    # syntax: np.nonzero(a)
+
+    i = np.array([0,1,0,2])
+    print(np.nonzero(i))                      # (array([1,3]),)
+
+# 8. EXTRACT → get elements by condition
+
+    # syntax: np.extract(condition, a)
+
+    j = np.array([10,20,30,40])
+    print(np.extract(j > 20, j))              # [30 40]
+
+# 9. COUNT_NONZERO → count non-zero elements
+
+    # syntax: np.count_nonzero(a)
+
+    k = np.array([0,1,2,0,3])
+    print(np.count_nonzero(k))                # 3
+
+
+
+Topic-7
+NumPy Random Numbers & Simulation 
+
+ 1. RANDOM INTEGERS
+
+    # syntax: np.random.randint(low, high, size)
+
+    print(np.random.randint(1, 101, 5))
+
+    # output: 5 random integers between 1 and 100
+
+# 2. RANDOM FLOATS (0 to 1)
+
+    # syntax: np.random.random(size)
+
+    print(np.random.random(5))
+
+    # output: 5 random float values between 0 and 1
+
+# 3. NORMAL DISTRIBUTION
+
+    # syntax: np.random.normal(loc=mean, scale=std, size)
+
+    print(np.random.normal(0, 1, 5))
+
+    # output: 5 values with mean=0 and std=1
+
+# 4. SHUFFLE ARRAY
+
+    # syntax: np.random.shuffle(array)
+
+    a = np.array([1,2,3,4,5])
+    np.random.shuffle(a)
+    print(a)
+
+    # output: elements randomly rearranged (in-place)
+
+# 5. RANDOM SEED (IMPORTANT)
+
+    # syntax: np.random.seed(value)
+
+    np.random.seed(42)
+    print(np.random.random(3))
+
+    # output: same random values every time (reproducible)
+
+
+Topic-8
+# STRING functions
+
+    # sample array
+
+    a = np.array([100, 101, 102, 210])
+
+    # 1. Convert to string
+
+        # syntax: array.astype(str)
+
+        str_arr = a.astype(str)
+        print(str_arr)
+
+        # ['100' '101' '102' '210']
+
+
+    # 2. Find substring
+
+        # syntax: np.char.find(array, 'text')
+
+        print(np.char.find(str_arr, '10') >= 0)
+
+        # [ True  True  True False]
+
+
+    # 3. Uppercase
+
+        # syntax: np.char.upper(array)
+
+        print(np.char.upper(str_arr))
+
+        # ['100' '101' '102' '210'] (no change here)
+
+
+    # 4. String length
+
+        # syntax: np.char.str_len(array)
+
+        print(np.char.str_len(str_arr))
+
+        # [3 3 3 3]
+
+
+    # 5. Replace substring
+
+        # syntax: np.char.replace(array, old, new)
+
+        print(np.char.replace(str_arr, '10', 'ID'))
+
+        # ['ID0' 'ID1' 'ID2' '2ID']
+
+Date Fucntions--summary from chatgpt
+    # NumPy Date & Time Operations (Built-in)
+
+    # 1. CREATE DATE
+
+        # syntax: np.datetime64('YYYY-MM-DD')
+        date = np.datetime64('2025-01-01')
+        print(date)
+
+    # 2. ARRAY OF DATES
+        dates = np.array(['2025-01-01', '2025-01-10', '2025-01-20'], dtype='datetime64')
+        print(dates)
+
+    # 3. DATE DIFFERENCE
+        # syntax: date1 - date2
+
+        d1 = np.datetime64('2025-01-10')
+        d2 = np.datetime64('2025-01-01')
+        print(d1 - d2)   # 9 days
+
+    # 4. ADD DAYS
+        # syntax: date + np.timedelta64(value, 'D')
+        date = np.datetime64('2025-01-01')
+        new_date = date + np.timedelta64(5, 'D')
+        print(new_date)
+
+    # 5. SUBTRACT DAYS
+        print(date - np.timedelta64(3, 'D'))
+
+    # 6. DATE RANGE
+        # syntax: np.arange(start, end, dtype='datetime64[D]')
+
+        date_range = np.arange('2025-01-01', '2025-01-05', dtype='datetime64[D]')
+        print(date_range)
+
+    # ----------------------------------
+
+    # 7. DIFFERENT UNITS
+
+    # 'D' → days
+
+    # 'h' → hours
+
+    # 'm' → minutes
+
+    # 's' → seconds
+
+    d = np.datetime64('2025-01-01T10:00')
+    print(d + np.timedelta64(2, 'h'))   # add hours
+
+    # IMPORTANT POINTS:
+
+    # datetime64 → date type
+
+    # timedelta64 → time difference
+
+    # supports days, hours, minutes
+
+    # date1 - date2 → gives difference
+
+set Functions
+    c = np.array([1,2,2,3,3,4])
+    d = np.array([3,4,5,6])
+
+    # 1. unique
+
+        print(np.unique(c))              # [1 2 3 4]
+
+    # 2. intersection
+
+        print(np.intersect1d(c,d))       # [3 4]
+
+    # 8. union
+
+        print(np.union1d(c,d))           # [1 2 3 4 5 6]
+
+    # 9. difference
+
+        print(np.setdiff1d(c,d))         # [1 2]
+
+    # 10. symmetric difference
+
+        print(np.setxor1d(c,d))          # [1 2 5 6]
+
+Topic-9
+conditional functions(Advanced)
+    # sample array
+
+    a = np.array([[10,20,30],
+    [40,50,60],
+    [70,80,90]])
+
+    # 1. VECTORIZE → apply function element-wise
+
+        # syntax: np.vectorize(function)(array)
+
+        def square(x):
+        return x**2
+
+        print(np.vectorize(square)(a))
+
+        # squares each element
+
+
+    # 2. WHERE → condition replace
+
+        # syntax: np.where(condition, true_value, false_value)
+
+        b = np.array([10,25,60])
+        print(np.where(b > 50, 'High', 'Low'))
+
+        # ['Low' 'Low' 'High']
+
+
+    # 3. SELECT → multiple conditions
+
+        # syntax: np.select([cond1, cond2], [choice1, choice2], default)
+
+        c = np.array([10,30,60])
+
+        conditions = [c < 20, (c >= 20) & (c < 50), c >= 50]
+        choices = ['Low', 'Medium', 'High']
+
+        print(np.select(conditions, choices))
+
+        # ['Low' 'Medium' 'High']
+
+
+    # 4. PIECEWISE → apply different functions
+
+        # syntax: np.piecewise(array, conditions, functions)
+
+        d = np.array([10,30,60])
+
+        def low(x): return x * 0.9
+        def mid(x): return x
+        def high(x): return x * 1.1
+
+        print(np.piecewise(d,
+        [d < 20, (d >= 20) & (d < 50), d >= 50],
+        [low, mid, high]))
+
+        # applies different operations
+
+
+    # 5. APPLY_ALONG_AXIS → apply function row/column wise
+
+        # syntax: np.apply_along_axis(func, axis, array)
+
+        print(np.apply_along_axis(np.sum, 1, a))   # row-wise sum
+        print(np.apply_along_axis(np.sum, 0, a))   # column-wise sum
+---->know about argwhere, any ,all if you dont remember
+ 
+Topic-10
+# NumPy Repeat, Logical
+
+    # REPEAT & TILE
+
+        # 1. REPEAT → repeat elements
+
+            # syntax: np.repeat(array, times)
+
+            a = np.array([1,2,3])
+            print(np.repeat(a,3))
+
+            # [1 1 1 2 2 2 3 3 3]
+
+            # different counts
+
+            print(np.repeat(a,[2,1,3]))
+
+            # [1 1 2 3 3 3]
+
+        # 2. TILE → repeat whole array
+
+            # syntax: np.tile(array, times)
+
+            print(np.tile(a,2))
+
+            # [1 2 3 1 2 3]
+
+            # 2D tile
+
+            b = np.array([[1,2],[3,4]])
+            print(np.tile(b,(2,3)))
+
+    # COMPARISON & LOGICAL
+
+        x = np.array([1,2,3])
+
+        # 3. array_equal → exact match
+            print(np.array_equal(x,[1,2,3]))   # True
+
+        # 4. allclose → approx match
+            y = np.array([1.0,2.0,3.0])
+            z = np.array([1.001,2.001,3.001])
+            print(np.allclose(y,z,atol=0.01))  # True
+
+        # 5. logical operations
+
+            print(np.logical_and(x>1,x<3))   # [False True False]
+            print(np.logical_or(x==1,x==3))  # [True False True]
+            print(np.logical_not(x==2))      # [True False True]
+
